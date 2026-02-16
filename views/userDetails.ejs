@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Parking Details</title>
+</head>
+<body>
+
+<h1>Parking Details</h1>
+
+<p><strong>Name:</strong> <%= qrData.name %></p>
+<p><strong>Car:</strong> <%= qrData.carname %></p>
+<p><strong>Number Plate:</strong> <%= qrData.numberplate %></p>
+
+<hr>
+
+<p><strong>Status:</strong> <%= qrData.status %></p>
+
+<% if (qrData.parkedAt) { %>
+  <p><strong>Parked At:</strong> <%= new Date(qrData.parkedAt).toLocaleString() %></p>
+<% } %>
+
+<% if (qrData.unparkedAt) { %>
+  <p><strong>Unparked At:</strong> <%= new Date(qrData.unparkedAt).toLocaleString() %></p>
+<% } %>
+
+<% if (qrData.parkingFee > 0) { %>
+  <p><strong>Parking Fee:</strong> ₹<%= qrData.parkingFee %></p>
+  <p><strong>Payment Status:</strong> <%= qrData.paymentStatus %></p>
+<% } %>
+
+<% if (qrData.status === "Parked") { %>
+  <form method="POST" action="/user/unpark/<%= qrData.userId %>">
+    <button type="submit">Unpark & Pay</button>
+  </form>
+<% } %>
+
+</body>
+</html>
